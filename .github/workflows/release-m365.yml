@@ -20,7 +20,11 @@ jobs:
           node-version: 24
       # No M365_AUTH_CONFIG_ID here: the release must carry the id committed in microsoft-365/ai-plugin.json.
       - run: node scripts/build-m365.mjs
-      - run: gh release upload "$TAG" dist/tana-microsoft-365-*.zip --clobber --repo "$GITHUB_REPOSITORY"
+      # The unversioned copy keeps releases/latest/download/tana-microsoft-365.zip a permanent link.
+      - run: |
+          versioned="$(ls dist/tana-microsoft-365-*.zip)"
+          cp "$versioned" dist/tana-microsoft-365.zip
+          gh release upload "$TAG" "$versioned" dist/tana-microsoft-365.zip --clobber --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}

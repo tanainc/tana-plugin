@@ -49,7 +49,7 @@ This puts Tana in Microsoft 365 Copilot for the people you choose. It takes one 
 
 What you need:
 
-- The zip from Tana, named `tana-microsoft-365-<version>.zip`.
+- The zip from Tana: https://github.com/tanainc/tana-plugin/releases/latest/download/tana-microsoft-365.zip
 - An admin role that can manage agents in the Microsoft 365 admin center, such as Global Administrator or AI Administrator. (not verified)
 
 ### Upload the app for your organization
