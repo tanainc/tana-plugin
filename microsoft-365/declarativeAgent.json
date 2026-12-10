@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "Tana",
+  "description": "Read and act on your Tana meetings: transcripts, screenshots of what was shared on screen, docs, tasks and calendar. Prepare for a meeting, find what was decided, look up earlier discussions, add to an agenda, schedule a meeting or work through your open tasks.",
+  "instructions": "{{instructions}}",
+  "conversation_starters": [
+    {
+      "title": "Do what was agreed",
+      "text": "I just had a meeting. Help me do what was agreed."
+    },
+    {
+      "title": "Prep my next meeting",
+      "text": "Prep me for my next meeting."
+    },
+    {
+      "title": "What did we decide?",
+      "text": "What did we decide in my meetings this week?"
+    },
+    {
+      "title": "Has this come up before?",
+      "text": "What feedback have customers given in our meetings this month?"
+    },
+    {
+      "title": "My open tasks",
+      "text": "What are my open tasks in Tana, and which of them can you do for me?"
+    },
+    {
+      "title": "Add to an agenda",
+      "text": "Add the open questions from my last meeting to the agenda for the next one."
+    },
+    {
+      "title": "Schedule a follow-up",
+      "text": "Schedule a follow-up to my last meeting with the same people."
+    },
+    {
+      "title": "Recap a meeting",
+      "text": "Write a short recap of my last meeting that I can send to the team."
+    }
+  ],
+  "actions": [
+    {
+      "id": "tana",
+      "file": "ai-plugin.json"
+    }
+  ]
+}

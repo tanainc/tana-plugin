@@ -1,9 +1,12 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkM365 } from "./build-m365.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const SKIP_DIRS = new Set([".git", "node_modules"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "dist"]);
+// The build fills in the version there, and the microsoft-365-package check verifies the result.
+const M365_SOURCES = "microsoft-365/";
 
 function walk(dir) {
   const out = [];
@@ -88,6 +91,7 @@ const checks = [
       const truth = json.get("plugin.json")?.version;
       if (typeof truth !== "string") return ["plugin.json has no version"];
       return [...json]
+        .filter(([file]) => !file.startsWith(M365_SOURCES))
         .flatMap(([file, doc]) => versionsIn(file, doc))
         .filter(([, v]) => v !== truth)
         .map(([where, v]) => `${where} has version ${v}, plugin.json has ${truth}`);
@@ -128,6 +132,10 @@ const checks = [
       }
       return problems;
     },
+  },
+  {
+    name: "microsoft-365-package",
+    run: () => checkM365().errors,
   },
 ];
 

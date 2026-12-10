@@ -2,7 +2,7 @@
 
 ## What this is
 
-Tana turns every meeting into a transcript, screen-share screenshots and tasks. Tana captures what was shared on screen, so the agent sees the bug, the sketch or the slide people were talking about, not just the words. This plugin lets Claude and ChatGPT (and coding agents like Claude Code, Codex, Cursor and GitHub Copilot) read and use all of it. It installs the Tana MCP connector plus nine skills that know how to find a meeting, read everything in it, and act on what was decided. One repository installs into Claude Code, claude.ai and Claude Desktop, ChatGPT and Codex, Cursor, GitHub Copilot (terminal and VS Code), Antigravity and Gemini CLI.
+Tana turns every meeting into a transcript, screen-share screenshots and tasks. Tana captures what was shared on screen, so the agent sees the bug, the sketch or the slide people were talking about, not just the words. This plugin lets Claude and ChatGPT (and coding agents like Claude Code, Codex, Cursor and GitHub Copilot) read and use all of it. It installs the Tana MCP connector plus nine skills that know how to find a meeting, read everything in it, and act on what was decided. One repository installs into Claude Code, claude.ai and Claude Desktop, ChatGPT and Codex, Cursor, GitHub Copilot (terminal and VS Code), Microsoft 365 Copilot, Copilot Studio, Antigravity and Gemini CLI.
 
 ## Install
 
@@ -58,6 +58,14 @@ vscode:mcp/install?%7B%22name%22%3A%22tana%22%2C%22type%22%3A%22http%22%2C%22url
 Copilot's cloud agent on github.com cannot use Tana, because it cannot sign in to Tana for each person.
 
 If your company limits which MCP servers Copilot may use, an admin must add `https://home.tana.inc/mcp` to the allow-list.
+
+### Microsoft 365 Copilot
+
+Tana is an agent you pick in Copilot. Your IT administrator adds it once for the company, then each person signs in to Tana once. The package and the administrator's steps are in [microsoft-365/README.md](microsoft-365/README.md).
+
+### Copilot Studio
+
+In your agent, open **Tools** → **Add a tool** → **New tool** → **Model Context Protocol**. Enter `https://home.tana.inc/mcp` as the server URL and choose **OAuth 2.0** with **Dynamic discovery**. Then sign in to Tana.
 
 ### Antigravity
 

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Tana",
+  "namespace": "tana",
+  "description_for_human": "Your Tana meetings, screen-share screenshots, docs, tasks and calendar.",
+  "contact_email": "{{contactEmail}}",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "REPLACE_WITH_TEAMS_DEVELOPER_PORTAL_OAUTH_CONFIG_ID"
+      },
+      "run_for_functions": ["*"],
+      "spec": {
+        "url": "{{mcpUrl}}"
+      }
+    }
+  ]
+}
