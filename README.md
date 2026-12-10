@@ -2,7 +2,7 @@
 
 ## What this is
 
-Tana turns every meeting into a transcript, screen-share screenshots and tasks. Tana captures what was shared on screen, so the agent sees the bug, the sketch or the slide people were talking about, not just the words. This plugin lets Claude and ChatGPT (and coding agents like Claude Code, Codex and Cursor) read and use all of it. It installs the Tana MCP connector plus nine skills that know how to find a meeting, read everything in it, and act on what was decided. One repository installs into Claude Code, claude.ai and Claude Desktop, ChatGPT and Codex, Cursor, Antigravity and Gemini CLI.
+Tana turns every meeting into a transcript, screen-share screenshots and tasks. Tana captures what was shared on screen, so the agent sees the bug, the sketch or the slide people were talking about, not just the words. This plugin lets Claude and ChatGPT (and coding agents like Claude Code, Codex, Cursor and GitHub Copilot) read and use all of it. It installs the Tana MCP connector plus nine skills that know how to find a meeting, read everything in it, and act on what was decided. One repository installs into Claude Code, claude.ai and Claude Desktop, ChatGPT and Codex, Cursor, GitHub Copilot (terminal and VS Code), Antigravity and Gemini CLI.
 
 ## Install
 
@@ -37,6 +37,27 @@ codex plugin add tana@tana
 Open this link to install the connector:
 
 cursor://anysphere.cursor-deeplink/mcp/install?name=tana&config=eyJ1cmwiOiJodHRwczovL2hvbWUudGFuYS5pbmMvbWNwIn0=
+
+### GitHub Copilot
+
+In the terminal:
+
+```
+copilot plugin marketplace add tanainc/tana-plugin
+copilot plugin install tana@tana
+```
+
+Then run `/mcp auth tana` inside Copilot to sign in.
+
+In VS Code: run **Chat: Install Plugin from Source** from the Command Palette and enter `https://github.com/tanainc/tana-plugin`. VS Code asks you to sign in to Tana the first time it starts the connector.
+
+Connector only, without the skills: open this link in VS Code.
+
+vscode:mcp/install?%7B%22name%22%3A%22tana%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fhome.tana.inc%2Fmcp%22%7D
+
+Copilot's cloud agent on github.com cannot use Tana, because it cannot sign in to Tana for each person.
+
+If your company limits which MCP servers Copilot may use, an admin must add `https://home.tana.inc/mcp` to the allow-list.
 
 ### Antigravity
 
