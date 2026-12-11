@@ -92,9 +92,9 @@ Made at https://dev.teams.microsoft.com/tools/oauth-configuration. The ID it ret
 
 | Field                       | Value                                                       |
 | --------------------------- | ----------------------------------------------------------- |
-| Registration name           |                                                             |
+| Registration name | Tana |
 | Base URL                    | https://home.tana.inc/mcp                                   |
-| Client ID                   |                                                             |
+| Client ID | `client_01M9J9JTXKT9XT2S3J082122RK` |
 | Client secret               | in Tana's password manager                                  |
 | Authorization endpoint      | https://login.tana.inc/oauth2/authorize                     |
 | Token endpoint              | https://login.tana.inc/oauth2/token                         |
@@ -104,7 +104,7 @@ Made at https://dev.teams.microsoft.com/tools/oauth-configuration. The ID it ret
 | Microsoft 365 organizations | Any Microsoft 365 organization                              |
 | Apps                        | Any Teams app                                               |
 | Return address at Microsoft | https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect |
-| Auth config ID              |                                                             |
+| Auth config ID | `MDkzOWIyYWQtOGZjZC00YWEwLWE4NjEtNmJkN2NmYjY4YTY3IyNlMWJiYTE5YS0yMWQyLTRmYWYtYjlmNS0zZmUwNDY5YWNmNTU=` |
 
 The return address must also be allowed on Tana's side, in the OAuth client at https://login.tana.inc.
 

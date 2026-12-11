@@ -11,7 +11,7 @@
       "type": "RemoteMCPServer",
       "auth": {
         "type": "OAuthPluginVault",
-        "reference_id": "REPLACE_WITH_TEAMS_DEVELOPER_PORTAL_OAUTH_CONFIG_ID"
+        "reference_id": "MDkzOWIyYWQtOGZjZC00YWEwLWE4NjEtNmJkN2NmYjY4YTY3IyNlMWJiYTE5YS0yMWQyLTRmYWYtYjlmNS0zZmUwNDY5YWNmNTU="
       },
       "run_for_functions": ["*"],
       "spec": {
