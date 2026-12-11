@@ -3,7 +3,7 @@
   "name": "inc.tana/tana",
   "title": "Tana",
   "description": "Read and act on your Tana meetings: transcripts, screen-share screenshots, tasks and calendar.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://tana.inc",
   "repository": {
     "url": "https://github.com/tanainc/tana-plugin",
