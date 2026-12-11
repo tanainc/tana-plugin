@@ -35,7 +35,7 @@ node scripts/build-m365.mjs
 
 `--check` validates everything and writes nothing. The build writes `dist/tana-microsoft-365-<version>.zip`.
 
-The build needs the auth config ID from Microsoft (see the last part). Until it is committed in `ai-plugin.json`, pass it with `--auth-config-id <id>` or `M365_AUTH_CONFIG_ID=<id>`. It goes into the built copy only.
+The build uses the auth config ID from Microsoft that is committed in `ai-plugin.json` (see the last part). To build against another registration, pass `--auth-config-id <id>` or `M365_AUTH_CONFIG_ID=<id>`. It goes into the built copy only.
 
 `--with-skills` also puts the skills in the package as agent skills. Microsoft only turns these on behind preview settings today, so the normal package leaves them out.
 
@@ -50,7 +50,7 @@ This puts Tana in Microsoft 365 Copilot for the people you choose. It takes one 
 What you need:
 
 - The zip from Tana: https://github.com/tanainc/tana-plugin/releases/latest/download/tana-microsoft-365.zip
-- An admin role that can manage agents in the Microsoft 365 admin center, such as Global Administrator or AI Administrator. (not verified)
+- An admin role that can manage agents in the Microsoft 365 admin center, typically a role such as Global Administrator or AI Administrator. If you are unsure, check Microsoft's documentation for the admin center.
 
 ### Upload the app for your organization
 
@@ -76,15 +76,21 @@ Pinning needs the AI Administrator role. It can take up to six hours before peop
 ### What each person does
 
 1. Open Microsoft 365 Copilot at https://m365.cloud.microsoft/chat.
-2. In the **Agents** section of the sidebar, select **Tana**. (not verified for deployed agents; people who were only given the right to install may find it in the Agent Store instead (not verified))
+2. Find the Tana agent. If your administrator installed Tana for you, it is usually in the **Agents** section of the sidebar. If you were only given the right to install it, look for Tana in the Agent Store.
 3. Ask something, for example "Prep me for my next meeting."
 4. The first time, select **Sign in to Tana**. Sign in with your Tana account in the window that opens.
 
 After that, Tana works without signing in again. Small changes you ask for in your own notes can apply right away. Everything else becomes a proposal, which you approve in Tana.
 
+### Who can use it, and Tana in the normal chat
+
+The Tana agent works for people with a paid Microsoft 365 Copilot license, and for people without one on Microsoft's pay-as-you-go billing.
+
+An agent's tools work only after a person picks the agent. To let people ask about Tana in any Copilot chat, an administrator can also add Tana as a connector in the admin center, under **Copilot** > **Connectors**. That needs no package, and it uses the auth config ID from the last part of this page. Copilot uses a connector only for people who have a paid Microsoft 365 Copilot license. The steps are in Tana's help guide: https://tana.inc/learn/guides/use-tana-with-copilot
+
 ## What is registered at Microsoft
 
-Tana fills in these values. No secret is ever in this repo: the OAuth client secret is kept in Tana's Google Secret Manager, as `microsoft-365-copilot-oauth-client-secret`. Microsoft holds the working copy.
+Tana fills in these values. No secret is ever in this repo: Microsoft holds the working copy of the OAuth client secret, and Tana keeps a spare in its own secret store.
 
 ### OAuth registration in the Teams Developer Portal
 
@@ -95,7 +101,7 @@ Made at https://dev.teams.microsoft.com/tools/oauth-configuration. The ID it ret
 | Registration name | Tana |
 | Base URL                    | https://home.tana.inc/mcp                                   |
 | Client ID | `client_01M9J9JTXKT9XT2S3J082122RK` |
-| Client secret | in Google Secret Manager, `microsoft-365-copilot-oauth-client-secret` |
+| Client secret | not in this repo |
 | Authorization endpoint      | https://login.tana.inc/oauth2/authorize                     |
 | Token endpoint              | https://login.tana.inc/oauth2/token                         |
 | Refresh endpoint            | https://login.tana.inc/oauth2/token                         |
@@ -107,10 +113,3 @@ Made at https://dev.teams.microsoft.com/tools/oauth-configuration. The ID it ret
 | Auth config ID | `MDkzOWIyYWQtOGZjZC00YWEwLWE4NjEtNmJkN2NmYjY4YTY3IyNlMWJiYTE5YS0yMWQyLTRmYWYtYjlmNS0zZmUwNDY5YWNmNTU=` |
 
 The return address must also be allowed on Tana's side, in the OAuth client at https://login.tana.inc.
-
-### Partner Center listing
-
-| Field    | Value |
-| -------- | ----- |
-| Offer ID |       |
-| Status   |       |
