@@ -84,7 +84,7 @@ After that, Tana works without signing in again. Small changes you ask for in yo
 
 ## What is registered at Microsoft
 
-Tana fills in these values. No secret is ever in this repo: the OAuth client secret is in Tana's password manager.
+Tana fills in these values. No secret is ever in this repo: the OAuth client secret is kept in Tana's Google Secret Manager, as `microsoft-365-copilot-oauth-client-secret`. Microsoft holds the working copy.
 
 ### OAuth registration in the Teams Developer Portal
 
@@ -95,7 +95,7 @@ Made at https://dev.teams.microsoft.com/tools/oauth-configuration. The ID it ret
 | Registration name | Tana |
 | Base URL                    | https://home.tana.inc/mcp                                   |
 | Client ID | `client_01M9J9JTXKT9XT2S3J082122RK` |
-| Client secret               | in Tana's password manager                                  |
+| Client secret | in Google Secret Manager, `microsoft-365-copilot-oauth-client-secret` |
 | Authorization endpoint      | https://login.tana.inc/oauth2/authorize                     |
 | Token endpoint              | https://login.tana.inc/oauth2/token                         |
 | Refresh endpoint            | https://login.tana.inc/oauth2/token                         |
