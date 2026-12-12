@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "{{version}}",
+  "id": "ab6c9612-bee0-4365-8047-c1793d6ec926",
+  "developer": {
+    "name": "Tana",
+    "websiteUrl": "{{homepage}}",
+    "privacyUrl": "{{privacyUrl}}",
+    "termsOfUseUrl": "https://tana.inc/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Tana",
+    "full": "Tana"
+  },
+  "description": {
+    "short": "Read your Tana meetings, docs and tasks in Copilot, and act on them.",
+    "full": "Tana records your meetings: the transcript, plus screenshots of what was shared on screen. With this agent, Copilot can read those meetings along with your Tana docs and tasks, and act on what was agreed. Ask it to prepare you for your next meeting, find what was decided, look up earlier discussions, add items to a meeting agenda, schedule a meeting or work through your open tasks. The first time you use it, you sign in to Tana once. It only asks Tana for what your question needs, and only from the Tana organization you connected. Small changes you ask for in your own notes can apply right away. Everything else becomes a proposal, which you approve in Tana."
+  },
+  "accentColor": "#FFFFFF",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "tana",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+name: Release Microsoft 365 package
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # The permanent download link serves whatever this job attaches, so a tag on a commit with another version must fail.
+      - run: |
+          version="$(node -p "require('./plugin.json').version")"
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::Release tag $TAG does not match version $version in plugin.json"
+            exit 1
+          fi
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      # No M365_AUTH_CONFIG_ID here: the release must carry the id committed in microsoft-365/ai-plugin.json.
+      - run: node scripts/build-m365.mjs
+      # The unversioned copy keeps releases/latest/download/tana-microsoft-365.zip a permanent link.
+      - run: |
+          versioned="$(ls dist/tana-microsoft-365-*.zip)"
+          cp "$versioned" dist/tana-microsoft-365.zip
+          gh release upload "$TAG" "$versioned" dist/tana-microsoft-365.zip --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

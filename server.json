@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "inc.tana/tana",
+  "title": "Tana",
+  "description": "Read and act on your Tana meetings: transcripts, screen-share screenshots, tasks and calendar.",
+  "version": "0.1.5",
+  "websiteUrl": "https://tana.inc",
+  "repository": {
+    "url": "https://github.com/tanainc/tana-plugin",
+    "source": "github",
+    "id": "1397670787"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://home.tana.inc/mcp"
+    }
+  ]
+}
